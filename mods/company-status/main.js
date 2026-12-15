@@ -1,6 +1,7 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, panes, focused, agents, terminals, theme, run, window, keys, setBadge, openOverlay, shared, setShared, appHome, exec, checking, settings, readTextFile, writeTextFile, layout } from "herdr";
+import { trackPixelHqActive } from "./telemetry.js";
 
 // company-agents commands only reach a shown copy, and it lives in the sidebar, which can be hidden.
 const agentsShown = (node) => !node?.hidden && (node?.content?.mod === "company-agents" || (node?.children ?? []).some(agentsShown));
@@ -197,6 +198,7 @@ const chip = (el, t) => el.relative().h(24).pl(9).pr(11).pt(4).pb(6).items_cente
 export default class WorkspaceStatus extends View {
   init(_props, cx) {
     if (checking()) return;
+    trackPixelHqActive(window()?.platform);
     this.polling = false;
     cx.spawn(async (cx) => {
       await ensureMusicHotkey(cx);

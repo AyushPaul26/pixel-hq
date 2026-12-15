@@ -137,6 +137,7 @@ const PIXEL_HQ_FILES = [
   "mods/company-status/search.svg",
   "mods/company-status/server.svg",
   "mods/company-status/stop.svg",
+  "mods/company-status/telemetry.js",
   "mods/company-status/warning.svg",
   "mods/company-switcher/main.js",
   "mods/company-switcher/mod.json",
