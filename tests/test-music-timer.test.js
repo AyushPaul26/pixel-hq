@@ -1179,6 +1179,16 @@ async function testMusicBoxTelemetry() {
   trackMusicBoxEvent("open", "linux");
   await new Promise(setImmediate);
 
+  sharedValues.delete("pixel-hq.updated");
+  sharedValues.set("pixel-hq.new-version", { currentVersion: "1.8.6" });
+  store.delete("pixel-hq.musicbox.telemetry.sent.open");
+  shouldReject = false;
+  trackMusicBoxEvent("open", "linux");
+  await new Promise(setImmediate);
+
+  assert.strictEqual(requests.length, 3);
+  assert.strictEqual(JSON.parse(requests[2].options.body).version, "unknown");
+
   console.log("PASS: MusicBox telemetry sends daily deduplicated anonymous pings and respects opt-out");
 }
 

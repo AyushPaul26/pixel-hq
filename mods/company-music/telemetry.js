@@ -57,8 +57,6 @@ function readInstalledVersion() {
   try {
     const updated = typeof shared === "function" ? shared("pixel-hq.updated") : null;
     if (updated?.version) return String(updated.version);
-    const pending = typeof shared === "function" ? shared("pixel-hq.new-version") : null;
-    if (pending?.currentVersion) return String(pending.currentVersion);
   } catch {}
   return "unknown";
 }

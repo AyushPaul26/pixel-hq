@@ -66,6 +66,17 @@ const second = JSON.parse(requests[1].options.body);
 assert.strictEqual(second.id, first.id);
 assert.strictEqual(second.os, "unknown");
 
+sharedValues.delete("pixel-hq.updated");
+sharedValues.set("pixel-hq.new-version", { currentVersion: "1.8.6" });
+store.delete("pixel-hq.telemetry.sent.active");
+trackPixelHqActive("windows");
+await new Promise(setImmediate);
+
+assert.strictEqual(requests.length, 3);
+const third = JSON.parse(requests[2].options.body);
+assert.strictEqual(third.id, first.id);
+assert.strictEqual(third.version, "unknown");
+
 console.log("PASS: status telemetry sends one daily deduplicated active ping and respects opt-out");
 
 const statusMainSource = [
