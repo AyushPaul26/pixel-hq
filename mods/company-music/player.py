@@ -74,6 +74,7 @@ def popen_cmd(*args, **kwargs):
 CACHE_DIR = os.environ.get("PIXEL_HQ_CACHE_DIR") or os.path.expanduser("~/.cache/pixel-hq/music")
 STATE_FILE = os.path.join(CACHE_DIR, "state.json")
 QUEUE_FILE = os.path.join(CACHE_DIR, "queue.json")
+AUTO_NEXT_FILE = os.path.join(CACHE_DIR, "auto_next.json")
 PREFETCH_PID_FILE = os.path.join(CACHE_DIR, "prefetch.pid")
 HISTORY_FILE = os.path.join(CACHE_DIR, "history.json")
 COOKIES_FILE = os.path.join(CACHE_DIR, "cookies.txt")
@@ -91,10 +92,11 @@ def log_debug(msg):
         pass
 
 def set_cache_dir(new_dir):
-    global CACHE_DIR, STATE_FILE, QUEUE_FILE, PREFETCH_PID_FILE, HISTORY_FILE, COOKIES_FILE, SC_CLIENT_ID_FILE, LOG_FILE
+    global CACHE_DIR, STATE_FILE, QUEUE_FILE, AUTO_NEXT_FILE, PREFETCH_PID_FILE, HISTORY_FILE, COOKIES_FILE, SC_CLIENT_ID_FILE, LOG_FILE
     CACHE_DIR = new_dir
     STATE_FILE = os.path.join(CACHE_DIR, "state.json")
     QUEUE_FILE = os.path.join(CACHE_DIR, "queue.json")
+    AUTO_NEXT_FILE = os.path.join(CACHE_DIR, "auto_next.json")
     PREFETCH_PID_FILE = os.path.join(CACHE_DIR, "prefetch.pid")
     HISTORY_FILE = os.path.join(CACHE_DIR, "history.json")
     COOKIES_FILE = os.path.join(CACHE_DIR, "cookies.txt")
@@ -102,7 +104,39 @@ def set_cache_dir(new_dir):
     LOG_FILE = os.path.join(CACHE_DIR, "player.log")
 
 DEFAULT_VOLUME = 100
+DEFAULT_AUTO_NEXT = True
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+def read_auto_next():
+    try:
+        with open(AUTO_NEXT_FILE, encoding="utf-8") as file:
+            value = json.load(file)
+        if isinstance(value, bool):
+            return value
+    except (OSError, ValueError):
+        pass
+    return DEFAULT_AUTO_NEXT
+
+def write_auto_next(enabled):
+    ensure_cache_dir()
+    file = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=CACHE_DIR, delete=False)
+    try:
+        with file:
+            json.dump(bool(enabled), file)
+        os.replace(file.name, AUTO_NEXT_FILE)
+        if sys.platform != "win32":
+            try:
+                os.chmod(AUTO_NEXT_FILE, 0o600)
+            except OSError:
+                pass
+    except OSError:
+        os.unlink(file.name)
+        raise
+
+def with_auto_next(payload):
+    if isinstance(payload, dict):
+        return {**payload, "autoNext": read_auto_next()}
+    return payload
 
 def read_volume():
     try:
@@ -918,7 +952,7 @@ def cmd_prefetch():
             it = q_now["items"][idx]
             if it.get("stream_url") and (now - it.get("resolved_at", 0) < 14400):
                 continue
-            time.sleep(3)
+            time.sleep(1 if idx == cur_idx + 1 else 3)
             ext_title, ext_stream, ext_dur, err = extract_stream_info(it["url"])
             if ext_stream:
                 q_update = read_queue()
@@ -946,7 +980,7 @@ def cmd_prefetch():
 def cmd_play_queue_index(index, start_seconds=0):
     queue = read_queue()
     if not queue or not queue.get("items") or index < 0 or index >= len(queue["items"]):
-        return {"status": "error", "error": "Invalid queue index", "playing": False}
+        return with_auto_next({"status": "error", "error": "Invalid queue index", "playing": False})
 
     stop_current_player(keep_queue=True)
 
@@ -955,8 +989,9 @@ def cmd_play_queue_index(index, start_seconds=0):
     write_queue(queue)
 
     stream_url = item.get("stream_url")
-    title = item.get("title") or "YouTube Track"
     url = item.get("url")
+    item_source = item.get("source") or queue.get("source") or ("soundcloud" if "soundcloud.com" in str(url or "").lower() else "youtube")
+    title = item.get("title") or ("SoundCloud Track" if item_source == "soundcloud" else "YouTube Track")
     duration = item.get("duration", 0)
     now = int(time.time())
 
@@ -970,7 +1005,7 @@ def cmd_play_queue_index(index, start_seconds=0):
         "title": f"[{index + 1}/{len(queue['items'])}] {title}",
         "status": "buffering",
         "playing": False,
-        "source": "youtube",
+        "source": item_source,
         "playlist": {
             "index": index + 1,
             "total": len(queue["items"])
@@ -983,7 +1018,7 @@ def cmd_play_queue_index(index, start_seconds=0):
         if err or not ext_stream:
             clear_queue()
             clear_state()
-            return {"status": "error", "error": err or "Failed to extract stream", "playing": False}
+            return with_auto_next({"status": "error", "error": err or "Failed to extract stream", "playing": False})
         stream_url = ext_stream
         if ext_title:
             title = ext_title
@@ -1001,17 +1036,17 @@ def cmd_play_queue_index(index, start_seconds=0):
     if not player_bin:
         clear_queue()
         clear_state()
-        return {"status": "error", "error": "Neither ffplay nor mpv found. Install ffmpeg or mpv to enable playback.", "playing": False}
+        return with_auto_next({"status": "error", "error": "Neither ffplay nor mpv found. Install ffmpeg or mpv to enable playback.", "playing": False})
 
     volume = read_volume()
     proc, err = spawn_player_process(player_bin, stream_url, USER_AGENT, start_seconds=start_seconds, volume=volume)
     if err or not proc:
         clear_queue()
         clear_state()
-        return {"status": "error", "error": f"Failed to start player process: {err}", "playing": False}
+        return with_auto_next({"status": "error", "error": f"Failed to start player process: {err}", "playing": False})
 
     display_title = f"[{index + 1}/{len(queue['items'])}] {title}"
-    state = {
+    state = with_auto_next({
         **player_process_state(proc, stream_url, volume),
         "startTime": int(time.time()),
         "elapsed": start_seconds,
@@ -1021,13 +1056,13 @@ def cmd_play_queue_index(index, start_seconds=0):
         "title": display_title,
         "status": "playing",
         "playing": True,
-        "source": "youtube",
+        "source": item_source,
         "playlist": {
             "index": index + 1,
             "total": len(queue["items"])
         },
         "history": read_history()
-    }
+    })
     write_state(state)
     launch_prefetch_worker()
     return state
@@ -1193,7 +1228,7 @@ def cmd_play(url, preset_title=None):
 
         display_title = ext_title or (init_items[0]["title"] if init_items else "YouTube Track")
         total_count = len(init_items) if init_items else 1
-        state = {
+        state = with_auto_next({
             **player_process_state(proc, ext_stream, volume),
             "startTime": int(time.time()),
             "elapsed": 0,
@@ -1209,7 +1244,7 @@ def cmd_play(url, preset_title=None):
                 "total": total_count
             },
             "history": read_history()
-        }
+        })
         write_state(state)
         update_history_title(res, f"Playlist: {display_title}")
         launch_prefetch_worker()
@@ -1235,7 +1270,7 @@ def cmd_play(url, preset_title=None):
     player_bin = find_player_bin()
     if not player_bin:
         clear_state()
-        return {"status": "error", "error": "Neither ffplay nor mpv found. Install ffmpeg or mpv to enable playback.", "playing": False, "history": read_history()}
+        return with_auto_next({"status": "error", "error": "Neither ffplay nor mpv found. Install ffmpeg or mpv to enable playback.", "playing": False, "history": read_history()})
 
     source = "direct"
     title = preset_title
@@ -1247,7 +1282,7 @@ def cmd_play(url, preset_title=None):
         ext_title, ext_stream, ext_dur, err = extract_stream_info(res)
         if err:
             clear_state()
-            return {"status": "error", "error": err, "playing": False, "history": read_history()}
+            return with_auto_next({"status": "error", "error": err, "playing": False, "history": read_history()})
         stream_url = ext_stream
         title = ext_title or title or derive_direct_title(res)
         if ext_dur:
@@ -1263,9 +1298,9 @@ def cmd_play(url, preset_title=None):
     proc, err = spawn_player_process(player_bin, stream_url, USER_AGENT, volume=volume)
     if err or not proc:
         clear_state()
-        return {"status": "error", "error": f"Failed to start player process: {err}", "playing": False, "history": read_history()}
+        return with_auto_next({"status": "error", "error": f"Failed to start player process: {err}", "playing": False, "history": read_history()})
 
-    state = {
+    state = with_auto_next({
         **player_process_state(proc, stream_url, volume),
         "startTime": int(time.time()),
         "elapsed": 0,
@@ -1277,7 +1312,7 @@ def cmd_play(url, preset_title=None):
         "playing": True,
         "source": source,
         "history": read_history()
-    }
+    })
     write_state(state)
     return state
 
@@ -1354,11 +1389,11 @@ def cmd_volume(raw_volume):
 def cmd_pause():
     current = read_state()
     if not current or not current.get("pid"):
-        return {"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+        return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
     pid = current["pid"]
     if not is_current_player(current):
         clear_state()
-        return {"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+        return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
 
     suspend_process(pid)
     now = int(time.time())
@@ -1368,6 +1403,7 @@ def cmd_pause():
     current["currentElapsed"] = current["elapsed"]
     current["status"] = "paused"
     current["playing"] = False
+    current["autoNext"] = read_auto_next()
     current["history"] = read_history()
     write_state(current)
     return current
@@ -1375,47 +1411,184 @@ def cmd_pause():
 def cmd_resume():
     current = read_state()
     if not current or not current.get("pid"):
-        return {"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+        return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
     pid = current["pid"]
     if not is_current_player(current):
         clear_state()
-        return {"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+        return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
 
     volume = read_volume()
     if current.get("volume", DEFAULT_VOLUME) != volume:
         updated, error = restart_at_volume(current, volume)
-        return {**current, "error": error} if error else updated
+        return with_auto_next({**current, "error": error} if error else updated)
 
     resume_process(pid)
     current["startTime"] = int(time.time())
     current["status"] = "playing"
     current["playing"] = True
+    current["autoNext"] = read_auto_next()
     current["history"] = read_history()
     write_state(current)
     return current
 
 def cmd_stop():
     stop_current_player(keep_queue=False)
-    return {"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+    return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
+
+def parse_auto_next_arg(raw_value):
+    if raw_value is None:
+        return not read_auto_next(), None
+    if isinstance(raw_value, bool):
+        return raw_value, None
+    val = str(raw_value).strip().lower()
+    if val in ("1", "true", "on", "yes"):
+        return True, None
+    if val in ("0", "false", "off", "no"):
+        return False, None
+    return None, "Auto next must be true or false."
+
+def cmd_auto_next(raw_value=None):
+    enabled, err = parse_auto_next_arg(raw_value)
+    if err:
+        return with_auto_next({"status": "error", "error": err})
+    try:
+        write_auto_next(enabled)
+    except OSError:
+        return with_auto_next({"status": "error", "error": "Could not save the auto-next setting."})
+    current = read_state()
+    if isinstance(current, dict) and current.get("status") in ("playing", "paused", "buffering"):
+        current["autoNext"] = enabled
+        current["history"] = read_history()
+        write_state(current)
+        return current
+    return {"status": "ok", "autoNext": enabled, "history": read_history()}
+
+def strip_queue_prefix(title):
+    return re.sub(r"^\[\d+/\d+\]\s*", "", str(title or "")).strip()
+
+AUTOPLAY_PREFETCH_WINDOW = 20
+
+def is_nearly_finished(dur, current_elapsed):
+    if dur <= 0:
+        return False
+    if dur <= AUTOPLAY_PREFETCH_WINDOW:
+        return current_elapsed >= max(5, dur // 2)
+    return (dur - current_elapsed) <= AUTOPLAY_PREFETCH_WINDOW
+
+def has_next_queued_track(queue):
+    if not queue or not queue.get("items"):
+        return False
+    return queue.get("current_index", 0) + 1 < len(queue["items"])
+
+def populate_autoplay_queue(current, queue=None):
+    if not isinstance(current, dict):
+        return None
+    url = current.get("url")
+    source = current.get("source")
+    if source not in ("youtube", "soundcloud") or not url:
+        return None
+
+    if queue and queue.get("items"):
+        items = list(queue.get("items") or [])
+        cur_idx = queue.get("current_index", len(items) - 1)
+        cur_item = items[cur_idx] if 0 <= cur_idx < len(items) else None
+        seed_url = (cur_item or {}).get("url") or url
+        seed_id = (cur_item or {}).get("id")
+        seen_ids = set(queue.get("seen_ids") or []) | {it.get("id") for it in items if it.get("id")}
+        seen_urls = set(queue.get("seen_urls") or []) | {it.get("url") for it in items if it.get("url")}
+        related = fetch_related_tracks(
+            source,
+            seed_url,
+            track_id=seed_id,
+            exclude_ids=seen_ids,
+            exclude_urls=seen_urls,
+            limit=10,
+        )
+        if not related:
+            return None
+        combined = items + related
+        next_idx = cur_idx + 1
+        if len(combined) > 25:
+            drop = min(len(combined) - 25, max(0, cur_idx - 5))
+            if drop > 0:
+                combined = combined[drop:]
+                cur_idx -= drop
+                next_idx -= drop
+        all_ids = list(dict.fromkeys([*(queue.get("seen_ids") or []), *(it["id"] for it in combined if it.get("id"))]))[-50:]
+        all_urls = list(dict.fromkeys([*(queue.get("seen_urls") or []), *(it["url"] for it in combined if it.get("url"))]))[-50:]
+        queue["items"] = combined
+        queue["current_index"] = cur_idx
+        queue["seen_ids"] = all_ids
+        queue["seen_urls"] = all_urls
+        write_queue(queue)
+        return next_idx
+
+    item_id = extract_video_id(url) if source == "youtube" else None
+    seen_ids = {item_id} if item_id else set()
+    seen_urls = {url}
+    related = fetch_related_tracks(
+        source,
+        url,
+        track_id=item_id,
+        exclude_ids=seen_ids,
+        exclude_urls=seen_urls,
+        limit=10,
+    )
+    if not related:
+        return None
+    current_item = {
+        "id": item_id or url,
+        "title": strip_queue_prefix(current.get("title")) or derive_direct_title(url),
+        "duration": int(current.get("duration") or 0),
+        "url": url,
+        "source": source,
+        "stream_url": current.get("streamUrl") or None,
+        "resolved_at": int(current.get("startTime") or time.time()),
+    }
+    queue_items = [current_item, *related]
+    write_queue({
+        "kind": "autoplay",
+        "source": source,
+        "current_index": 0,
+        "items": queue_items,
+        "seen_ids": [it["id"] for it in queue_items if it.get("id")],
+        "seen_urls": [it["url"] for it in queue_items if it.get("url")],
+        "needs_expansion": False,
+    })
+    return 1
+
+def prepare_autoplay_next(current, queue=None):
+    current["autoplayFetched"] = True
+    write_state(current)
+    next_idx = populate_autoplay_queue(current, queue)
+    if next_idx is not None:
+        launch_prefetch_worker()
+    return next_idx
+
+def extend_or_start_autoplay_queue(current, queue=None):
+    next_idx = populate_autoplay_queue(current, queue)
+    if next_idx is None:
+        return None
+    return cmd_play_queue_index(next_idx)
 
 def cmd_status():
     current = read_state()
     if not current:
-        return {"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+        return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
 
     status = current.get("status")
     if status == "error":
-        return current
+        return with_auto_next(current)
     if status == "buffering":
         if int(time.time()) - current.get("startTime", 0) <= 35:
             current["currentElapsed"] = current.get("elapsed", 0)
             current["history"] = read_history()
-            return current
+            return with_auto_next(current)
 
     if status == "paused" and is_current_player(current):
         current["currentElapsed"] = current.get("elapsed", 0)
         current["history"] = read_history()
-        return current
+        return with_auto_next(current)
 
     if status == "playing" and current.get("pid"):
         now = int(time.time())
@@ -1424,24 +1597,39 @@ def cmd_status():
         current_elapsed = base + max(0, now - current.get("startTime", now))
         current["currentElapsed"] = current_elapsed
         current["history"] = read_history()
+        auto_next = read_auto_next()
+        queue = read_queue()
 
         if is_current_player(current):
-            return current
+            if (
+                auto_next
+                and not current.get("autoplayFetched")
+                and current.get("source") in ("youtube", "soundcloud")
+                and not has_next_queued_track(queue)
+                and is_nearly_finished(dur, current_elapsed)
+            ):
+                prepare_autoplay_next(current, queue)
+            return with_auto_next(current)
 
         is_expired = dur > 0 and current_elapsed >= dur + 1.5
 
         is_completed = is_expired or (dur > 0 and current_elapsed >= max(15, min(dur - 3, int(dur * 0.95)))) or (dur == 0 and current_elapsed >= 15)
 
-        queue = read_queue()
         if queue and queue.get("items"):
             cur_idx = queue.get("current_index", 0)
             items = queue.get("items", [])
             if is_completed:
-                if cur_idx + 1 < len(items):
+                if not auto_next:
+                    clear_queue()
+                elif cur_idx + 1 < len(items):
                     res = cmd_play_queue_index(cur_idx + 1)
                     res["history"] = read_history()
-                    return res
+                    return with_auto_next(res)
                 else:
+                    res = extend_or_start_autoplay_queue(current, queue)
+                    if res:
+                        res["history"] = read_history()
+                        return with_auto_next(res)
                     clear_queue()
             else:
                 retry_count = current.get("retry_count", 0)
@@ -1454,16 +1642,21 @@ def cmd_status():
                     res = cmd_play_queue_index(cur_idx, start_seconds=current_elapsed)
                     res["retry_count"] = retry_count + 1
                     write_state(res)
-                    return res
+                    return with_auto_next(res)
                 else:
                     clear_queue()
+        elif is_completed and auto_next and current.get("source") in ("youtube", "soundcloud"):
+            res = extend_or_start_autoplay_queue(current, None)
+            if res:
+                res["history"] = read_history()
+                return with_auto_next(res)
         elif dur > 0 and current_elapsed + 3 < dur:
             current.update(pid=None, status="error", playing=False, error="The audio stream stopped unexpectedly. Try playing it again.")
             write_state(current)
-            return current
+            return with_auto_next(current)
 
     clear_state()
-    return {"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()}
+    return with_auto_next({"status": "idle", "playing": False, "title": "", "url": "", "source": "direct", "elapsed": 0, "duration": 0, "currentElapsed": 0, "history": read_history()})
 
 def cmd_next():
     queue = read_queue()
@@ -1489,10 +1682,19 @@ def cmd_next():
         items = queue.get("items", [])
         if cur_idx + 1 < len(items):
             return cmd_play_queue_index(cur_idx + 1)
-        else:
-            return cmd_play_queue_index(0)
+        if queue.get("kind") == "autoplay":
+            current = read_state() or items[cur_idx]
+            res = extend_or_start_autoplay_queue(current, queue)
+            if res:
+                return res
+        return cmd_play_queue_index(0)
 
     current = read_state()
+    if current and current.get("source") in ("youtube", "soundcloud"):
+        res = extend_or_start_autoplay_queue(current, None)
+        if res:
+            return res
+
     cur_url = current.get("url") if current else None
     idx = -1
     for i, p in enumerate(DEFAULT_PRESETS):
@@ -1566,6 +1768,7 @@ def cmd_check():
         "has_ytdlp": None if extractor_error else bool(yt_dlp),
         "check_error": " ".join(error for error in (player_error, extractor_error) if error),
         "volume": read_volume(),
+        "autoNext": read_auto_next(),
         "platform": sys.platform
     }
 
@@ -1796,7 +1999,7 @@ def fetch_sc_client_id():
             return cid
     return None
 
-def search_soundcloud_fast(query, limit=8):
+def soundcloud_api_get(path_and_query):
     try:
         client_id = read_sc_client_id() or fetch_sc_client_id()
     except Exception as e:
@@ -1805,10 +2008,10 @@ def search_soundcloud_fast(query, limit=8):
     if not client_id:
         return None, "Unavailable"
 
-    encoded_q = urllib.parse.quote(query)
+    sep = "&" if "?" in path_and_query else "?"
     raw = None
     for attempt in range(2):
-        api_url = f"https://api-v2.soundcloud.com/search/tracks?q={encoded_q}&client_id={client_id}&limit={min(20, limit + 4)}"
+        api_url = f"https://api-v2.soundcloud.com{path_and_query}{sep}client_id={client_id}"
         try:
             raw = fetch_http_text(api_url, timeout=8)
             break
@@ -1820,28 +2023,30 @@ def search_soundcloud_fast(query, limit=8):
                         continue
                 except Exception as refresh_err:
                     return None, str(refresh_err)
-            log_debug(f"search_soundcloud_fast http error: {e}")
+            log_debug(f"soundcloud api http error: {e}")
             return None, str(e)
         except Exception as e:
-            log_debug(f"search_soundcloud_fast error: {e}")
+            log_debug(f"soundcloud api error: {e}")
             return None, str(e)
 
     if not raw:
         return None, "Empty response"
 
     try:
-        data = json.loads(raw)
+        return json.loads(raw), None
     except ValueError as e:
         return None, str(e)
 
+def normalize_soundcloud_collection(collection, limit=10, exclude_urls=None):
+    excluded = set(exclude_urls or ())
     results = []
     seen_urls = set()
-    for item in data.get("collection") or []:
+    for item in collection or []:
         if not isinstance(item, dict) or item.get("policy") == "BLOCK":
             continue
         title = str(item.get("title") or "").strip()
         url = str(item.get("permalink_url") or "").strip()
-        if not title or not (url.startswith("http://") or url.startswith("https://")) or url in seen_urls:
+        if not title or not (url.startswith("http://") or url.startswith("https://")) or url in seen_urls or url in excluded:
             continue
         seen_urls.add(url)
         dur_ms = item.get("duration")
@@ -1859,7 +2064,170 @@ def search_soundcloud_fast(query, limit=8):
         })
         if len(results) >= limit:
             break
-    return results, None
+    return results
+
+def search_soundcloud_fast(query, limit=8):
+    encoded_q = urllib.parse.quote(query)
+    data, err = soundcloud_api_get(f"/search/tracks?q={encoded_q}&limit={min(20, limit + 4)}")
+    if err or not isinstance(data, dict):
+        return None, err or "Empty response"
+    return normalize_soundcloud_collection(data.get("collection"), limit=limit), None
+
+def fetch_youtube_related(video_id, exclude_ids=None, limit=10):
+    if not video_id:
+        return []
+    excluded = set(exclude_ids or ())
+    excluded.add(video_id)
+    try:
+        payload = json.dumps({
+            "context": {
+                "client": {
+                    "clientName": "WEB",
+                    "clientVersion": "2.20250101.00.00",
+                    "hl": "en",
+                    "gl": "US",
+                }
+            },
+            "videoId": video_id,
+        }).encode("utf-8")
+        raw = fetch_http_text(
+            "https://www.youtube.com/youtubei/v1/next?prettyPrint=false",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            timeout=6,
+        )
+        data = json.loads(raw)
+    except Exception as e:
+        log_debug(f"fetch_youtube_related error: {e}")
+        return []
+
+    if not isinstance(data, dict):
+        return []
+
+    candidates = []
+    seen = set(excluded)
+
+    def add_candidate(vid, title, duration, is_live):
+        if not vid or not title or vid in seen or is_live:
+            return
+        seen.add(vid)
+        candidates.append({
+            "id": vid,
+            "title": title,
+            "duration": duration,
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "source": "youtube",
+            "stream_url": None,
+            "resolved_at": 0,
+        })
+
+    autoplay = (
+        data.get("playerOverlays", {})
+        .get("playerOverlayRenderer", {})
+        .get("autoplay", {})
+        .get("playerOverlayAutoplayRenderer", {})
+    )
+    if isinstance(autoplay, dict):
+        auto_vid = str(
+            autoplay.get("videoId")
+            or autoplay.get("nextButton", {}).get("buttonRenderer", {}).get("navigationEndpoint", {}).get("watchEndpoint", {}).get("videoId")
+            or ""
+        ).strip()
+        auto_title = extract_yt_runs_text(autoplay.get("videoTitle")).strip()
+        add_candidate(auto_vid, auto_title, 0, False)
+
+    sec = (
+        data.get("contents", {})
+        .get("twoColumnWatchNextResults", {})
+        .get("secondaryResults", {})
+        .get("secondaryResults", {})
+        .get("results", [])
+    )
+    for item in sec:
+        if not isinstance(item, dict):
+            continue
+        lvm = item.get("lockupViewModel")
+        if isinstance(lvm, dict):
+            ctype = str(lvm.get("contentType") or "")
+            if ctype and ctype != "LOCKUP_CONTENT_TYPE_VIDEO":
+                continue
+            vid = str(lvm.get("contentId") or "").strip()
+            title = str(
+                lvm.get("metadata", {})
+                .get("lockupMetadataViewModel", {})
+                .get("title", {})
+                .get("content") or ""
+            ).strip()
+            dur_txt = ""
+            is_live = False
+            overlays = lvm.get("contentImage", {}).get("thumbnailViewModel", {}).get("overlays", [])
+            for ov in overlays:
+                if not isinstance(ov, dict):
+                    continue
+                for badge in ov.get("thumbnailBottomOverlayViewModel", {}).get("badges", []):
+                    tb = badge.get("thumbnailBadgeViewModel", {}) if isinstance(badge, dict) else {}
+                    b_style = str(tb.get("badgeStyle") or "").upper()
+                    b_text = str(tb.get("text") or "").strip()
+                    if "LIVE" in b_style or b_text.upper() == "LIVE":
+                        is_live = True
+                    elif b_text and not dur_txt:
+                        dur_txt = b_text
+            add_candidate(vid, title, 0 if is_live else parse_duration_text(dur_txt), is_live)
+        else:
+            cvr = item.get("compactVideoRenderer")
+            if isinstance(cvr, dict):
+                vid = str(cvr.get("videoId") or "").strip()
+                title = extract_yt_runs_text(cvr.get("title")).strip()
+                dur_txt = extract_yt_runs_text(cvr.get("lengthText")).strip()
+                badges = cvr.get("badges") if isinstance(cvr.get("badges"), list) else []
+                is_live = (not dur_txt) or any(
+                    "LIVE" in str(b.get("metadataBadgeRenderer", {}).get("style") or "").upper()
+                    for b in badges if isinstance(b, dict)
+                )
+                add_candidate(vid, title, 0 if is_live else parse_duration_text(dur_txt), is_live)
+        if len(candidates) >= limit:
+            break
+
+    return candidates[:limit]
+
+def fetch_soundcloud_related(track_url, track_id=None, exclude_urls=None, limit=10):
+    tid = str(track_id or "").strip()
+    if not tid or not tid.isdigit():
+        if not track_url:
+            return []
+        resolved, err = soundcloud_api_get(f"/resolve?url={urllib.parse.quote(track_url)}")
+        if err or not isinstance(resolved, dict):
+            return []
+        tid = str(resolved.get("id") or "").strip()
+    if not tid:
+        return []
+    data, err = soundcloud_api_get(f"/tracks/{urllib.parse.quote(tid)}/related?limit={min(20, limit + 4)}")
+    if err or not isinstance(data, dict):
+        return []
+    items = normalize_soundcloud_collection(data.get("collection"), limit=limit, exclude_urls=exclude_urls)
+    return [
+        {
+            "id": it["id"],
+            "title": it["title"],
+            "duration": it["duration"],
+            "url": it["url"],
+            "source": "soundcloud",
+            "stream_url": None,
+            "resolved_at": 0,
+        }
+        for it in items
+    ]
+
+def fetch_related_tracks(source, url, track_id=None, exclude_ids=None, exclude_urls=None, limit=10):
+    if source == "youtube":
+        vid = track_id or extract_video_id(url)
+        return fetch_youtube_related(vid, exclude_ids=exclude_ids, limit=limit)
+    if source == "soundcloud":
+        excluded = set(exclude_urls or ())
+        if url:
+            excluded.add(url)
+        return fetch_soundcloud_related(url, track_id=track_id, exclude_urls=excluded, limit=limit)
+    return []
 
 def search_tracks_ytdlp(query, source="youtube", limit=8):
     yt_dlp = find_ytdlp_bin()
@@ -1971,6 +2339,8 @@ def run_action(action):
         out = cmd_resume()
     elif action == "volume":
         out = cmd_volume(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif action == "auto-next":
+        out = cmd_auto_next(sys.argv[2] if len(sys.argv) > 2 else None)
     elif action == "stop":
         out = cmd_stop()
     elif action == "next":
@@ -1995,7 +2365,7 @@ def run_action(action):
 
 def main():
     action = sys.argv[1].lower() if len(sys.argv) > 1 else "status"
-    if action in ("play", "pause", "resume", "volume", "stop", "next", "prev", "toggle", "status"):
+    if action in ("play", "pause", "resume", "volume", "auto-next", "stop", "next", "prev", "toggle", "status"):
         with playback_lock(blocking=action != "status") as locked:
             out = run_action(action) if locked else None
     else:

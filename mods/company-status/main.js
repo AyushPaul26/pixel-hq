@@ -56,7 +56,7 @@ function isMusicBoxDisabled() {
 }
 
 let detectedPythonBin = null;
-const PLAYER_BLOB = "c7b3ad4d49d97781c185e2b3adb96bd31a11f30e";
+const PLAYER_BLOB = "334f5aa73e0f227019663296b27cf251513b6540";
 const PLAYER_RECOVERY_FILE = `pixel-hq/musicbox/${PLAYER_BLOB}/player.py`;
 
 function pathFromAppHome(path, home = appHome()) {
@@ -229,11 +229,12 @@ export default class WorkspaceStatus extends View {
       const music = shared("pixel-hq.music");
       this.polling = true;
       try {
-        const res = await runPlayer(["status"], 15000);
+        const res = await runPlayer(["status"], 25000);
         if (res) {
           if (
             res.playing !== music?.playing ||
             res.status !== music?.status ||
+            res.autoNext !== music?.autoNext ||
             (res.title && res.title !== music?.title) ||
             (res.url && res.url !== music?.url) ||
             res.startTime !== music?.startTime ||

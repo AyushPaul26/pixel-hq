@@ -1192,6 +1192,156 @@ async function testMusicBoxTelemetry() {
   console.log("PASS: MusicBox telemetry sends daily deduplicated anonymous pings and respects opt-out");
 }
 
+async function testMusicBoxAutoNextToggleAndSearchPlay() {
+  const values = new Map();
+  const calls = [];
+  let statusAutoNext = true;
+  const makeEl = () => {
+    const node = { _children: [] };
+    const proxy = new Proxy(node, {
+      get(target, prop) {
+        if (prop in target) return target[prop];
+        if (prop === "id") return (id) => { target._id = id; return proxy; };
+        if (prop === "on_click") return (fn) => { target._click = fn; return proxy; };
+        if (prop === "child") return (c) => { target._children.push(c); return proxy; };
+        if (prop === "children") return (arr) => { if (Array.isArray(arr)) target._children.push(...arr); return proxy; };
+        if (prop === "when") return (cond, fn) => { if (cond) fn(proxy); return proxy; };
+        return () => proxy;
+      },
+    });
+    return proxy;
+  };
+  const findById = (node, id) => {
+    if (!node || typeof node !== "object") return null;
+    if (node._id === id) return node;
+    for (const c of node._children || []) {
+      const hit = Array.isArray(c) ? c.map((x) => findById(x, id)).find(Boolean) : findById(c, id);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  const labels = (node) => typeof node === "string"
+    ? [node]
+    : (Array.isArray(node) ? node : node?._children ?? []).flatMap(labels);
+
+  const context = {
+    View: class {},
+    div: makeEl,
+    svg: makeEl,
+    v_flex: makeEl,
+    h_flex: makeEl,
+    Input: { new: () => makeEl() },
+    InputState: {
+      new: (opts) => ({
+        _val: opts?.value || "",
+        _handlers: {},
+        value() { return this._val; },
+        set_value(v) { this._val = v; },
+        on(ev, fn) { this._handlers[ev] = fn; return true; },
+        focus() {},
+      }),
+    },
+    theme: () => ({ foreground: "#cdd6f4", dim: "#6c7086", muted: "#a6adc8", hover: "#313244" }),
+    props: () => ({ overlay: "ov-1" }),
+    closeOverlay: () => {},
+    checking: () => true,
+    appHome: () => "/home/test/herdr",
+    window: () => ({ platform: "linux" }),
+    shared: (key) => values.get(key),
+    setShared: (key, value) => values.set(key, value),
+    settings: () => ({}),
+    exec: async (_bin, args) => {
+      if (args[0] === "-c") return { code: 0, stdout: "PIXEL_HQ_PYTHON" };
+      const action = args[1];
+      calls.push(args.slice(1));
+      if (action === "auto-next") {
+        statusAutoNext = args[2] === "true";
+        return { code: 0, stdout: JSON.stringify({ status: "ok", autoNext: statusAutoNext }) };
+      }
+      if (action === "play") {
+        return {
+          code: 0,
+          stdout: JSON.stringify({
+            status: "playing",
+            playing: true,
+            url: args[2],
+            title: "Second Song",
+            source: "youtube",
+            autoNext: statusAutoNext,
+            history: [],
+          }),
+        };
+      }
+      if (action === "status") {
+        return {
+          code: 0,
+          stdout: JSON.stringify({
+            status: "playing",
+            playing: true,
+            url: "https://www.youtube.com/watch?v=q2",
+            title: "Second Song",
+            source: "youtube",
+            autoNext: statusAutoNext,
+            history: [],
+          }),
+        };
+      }
+      return { code: 0, stdout: '{"status":"ok"}' };
+    },
+  };
+
+  const { CompanyMusic } = runModule(musicModuleSource("\n({ CompanyMusic })"), context);
+  const cx = {
+    notify() {},
+    stop_propagation() {},
+    spawn() {},
+    focus_handle: () => ({ focus() {} }),
+    timer: { after() {}, every() {} },
+  };
+  const music = new CompanyMusic();
+  music.init({}, cx);
+  music.depStatus = { has_player: true, has_ytdlp: true, autoNext: true };
+
+  // Default ON -> renders AUTO NEXT: ON, clicking toggles to OFF
+  const initialTree = music.render();
+  assert.ok(labels(initialTree).includes("AUTO NEXT: ON"));
+  const toggleBtn = findById(initialTree, "btn-auto-next");
+  assert.ok(toggleBtn && toggleBtn._click);
+  await toggleBtn._click({}, cx);
+  assert.strictEqual(statusAutoNext, false);
+  assert.strictEqual(values.get("pixel-hq.music")?.autoNext, false);
+  assert.ok(labels(music.render()).includes("AUTO NEXT: OFF"));
+
+  // Toggle back ON
+  await findById(music.render(), "btn-auto-next")._click({}, cx);
+  assert.strictEqual(statusAutoNext, true);
+  assert.ok(labels(music.render()).includes("AUTO NEXT: ON"));
+
+  // Clicking a search result plays only the selected track (does NOT queue search results)
+  music.searchResults = [
+    { id: "q1", title: "First Song", url: "https://www.youtube.com/watch?v=q1", duration: 120, isLive: false, uploader: "A", source: "youtube" },
+    { id: "q2", title: "Second Song", url: "https://www.youtube.com/watch?v=q2", duration: 180, isLive: false, uploader: "B", source: "youtube" },
+  ];
+  const row1 = findById(music.render(), "search-row-1-q2");
+  assert.ok(row1 && row1._click);
+  row1._click({}, cx);
+  for (let i = 0; i < 10 && music.busy; i++) {
+    await new Promise(setImmediate);
+  }
+  const playCall = calls.find((c) => c[0] === "play");
+  assert.deepStrictEqual([...playCall], ["play", "https://www.youtube.com/watch?v=q2"]);
+  assert.strictEqual(calls.some((c) => c[0] === "play-queue"), false);
+  assert.strictEqual(values.get("pixel-hq.music")?.title, "Second Song");
+
+  // syncStatus syncs autoNext from backend
+  statusAutoNext = false;
+  await music.syncStatus(cx);
+  assert.strictEqual(music.autoNext, false);
+  assert.ok(labels(music.render()).includes("AUTO NEXT: OFF"));
+
+  console.log("PASS: MusicBox Auto Next toggle, persistence sync, and single-track search playback verified");
+}
+
 console.log("=== Running Music Timer & Progression Tests ===");
 testFormatTime();
 testTimerNoDoubleCountingAcrossTicks();
@@ -1206,3 +1356,4 @@ testMusicBoxDisableToggle();
 testMusicBoxHotkeyAndNotification();
 await testMusicBoxSearchFlow();
 await testMusicBoxTelemetry();
+await testMusicBoxAutoNextToggleAndSearchPlay();
