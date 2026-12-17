@@ -6,7 +6,7 @@ const run = (exec, cwd, args, timeout = 8000) =>
 
 const parseStatus = (out) => {
   const files = new Set();
-  for (const line of String(out ?? "").split("\n")) {
+  for (const line of String(out ?? "").split(/\r?\n/)) {
     if (line.length < 4) continue;
     let p = line.slice(3);
     const arrow = p.indexOf(" -> ");
@@ -16,20 +16,80 @@ const parseStatus = (out) => {
   return files;
 };
 
+async function statusFor(exec, top) {
+  const args = ["status", "--porcelain=v1"];
+  const opts = { cwd: top, timeout: 8000 };
+  try {
+    let r = await exec("git", ["--no-optional-locks", ...args], opts);
+    if (r?.code === 129 && String(r.stderr ?? "").includes("--no-optional-locks")) {
+      r = await exec("git", args, opts);
+    }
+    return r?.code === 0 ? parseStatus(r.stdout) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function commonPath(top, common) {
+  const windows = /^(?:[A-Za-z]:[\\/]|\\\\)/.test(top);
+  const absolute = windows ? /^(?:[A-Za-z]:)?[\\/]/.test(common) : common.startsWith("/");
+  if (absolute) return common;
+  const sep = windows && top.includes("\\") ? "\\" : "/";
+  const base = top.endsWith(sep) ? top : top + sep;
+  const relative = windows ? common.replace(/[\\/]/g, sep) : common;
+  return base + (relative.startsWith("." + sep) ? relative.slice(2) : relative);
+}
+
+async function repoPaths(exec, cwd) {
+  const args = ["rev-parse", "--show-toplevel", "--path-format=absolute", "--git-common-dir"];
+  const r = await exec("git", args, { cwd, timeout: 8000 });
+  const lines = (r.stdout ?? "").replace(/\r?\n$/, "").split(/\r?\n/);
+  if (r.code === 0) {
+    if (lines.length === 1) return null;
+    if (lines.length === 2 && !lines.includes("--path-format=absolute")) {
+      const [top, common] = lines;
+      return top && common && !common.startsWith("--") ? { top, common } : null;
+    }
+  } else if (!lines[0] && !r.stderr?.includes("--path-format")) {
+    return null;
+  }
+
+  // Read each path separately for older Git and paths containing newlines.
+  const top = (await run(exec, cwd, ["rev-parse", "--show-toplevel"]))?.replace(/\r?\n$/, "");
+  if (!top) return null;
+  const common = (await run(exec, top, ["rev-parse", "--git-common-dir"]))?.replace(/\r?\n$/, "");
+  if (!common || common.startsWith("--")) return null;
+  return { top, common: commonPath(top, common) };
+}
+
 // Where is each desk working? items: [{ address, cwd }] -> Map(address -> { cwd, top, common, files }).
-// `top` is the worktree's root (null when the folder is not in a git repo); `common` identifies the repo, shared by all its worktrees.
+// `top` is the worktree root and `common` identifies the repo across worktrees. Both are null outside Git.
+// Only repos shared by two or more desks need `files` for clashes().
 export async function snapshot(exec, items) {
+  const desks = new Map(items.map((it) => [it.address, it]));
   const byCwd = new Map();
-  for (const it of items) if (it.cwd && !byCwd.has(it.cwd)) byCwd.set(it.cwd, null);
+  for (const { cwd } of desks.values()) if (cwd) byCwd.set(cwd, null);
   await Promise.all([...byCwd.keys()].map(async (cwd) => {
-    const top = (await run(exec, cwd, ["rev-parse", "--show-toplevel"]))?.trim() || null;
-    if (!top) { byCwd.set(cwd, { top: null, common: null, files: new Set() }); return; }
-    let common = (await run(exec, cwd, ["rev-parse", "--path-format=absolute", "--git-common-dir"]))?.trim();
-    if (!common) common = (await run(exec, cwd, ["rev-parse", "--git-common-dir"]))?.trim();
-    const files = parseStatus(await run(exec, top, ["status", "--porcelain=v1"]));
-    byCwd.set(cwd, { top, common: common || top, files });
+    byCwd.set(cwd, await repoPaths(exec, cwd).catch(() => null));
   }));
-  return new Map(items.map((it) => [it.address, { cwd: it.cwd, ...(byCwd.get(it.cwd) ?? { top: null, common: null, files: new Set() }) }]));
+
+  const commonCounts = new Map();
+  for (const { cwd } of desks.values()) {
+    const common = byCwd.get(cwd)?.common;
+    if (common) commonCounts.set(common, (commonCounts.get(common) ?? 0) + 1);
+  }
+  const byTop = new Map();
+  for (const repo of byCwd.values()) {
+    if (repo && commonCounts.get(repo.common) >= 2) byTop.set(repo.top, null);
+  }
+  await Promise.all([...byTop.keys()].map(async (top) => {
+    byTop.set(top, await statusFor(exec, top));
+  }));
+
+  return new Map([...desks].map(([address, { cwd }]) => {
+    const { top, common } = byCwd.get(cwd) ?? { top: null, common: null };
+    return [address, { cwd, top, common, files: new Set(byTop.get(top)) }];
+  }));
 }
 
 // Two kinds of trouble, as Map(address -> { kind, others: [address], files: [path] }):
