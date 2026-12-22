@@ -119,6 +119,51 @@ test("saved sessions keep child rows inline and open the selected provider once"
   ]);
 });
 
+test("the title folds the whole panel and the choice survives a restart", async () => {
+  const folder = "/projects/example";
+  const row = { id: "claude:task", provider: "claude", title: "Saved Claude task", folder, children: [] };
+  const store = new Map();
+  let scan;
+  const host = {
+    appHome: () => "/app",
+    agents: () => [],
+    checking: () => false,
+    exec: async () => ({ code: 0, stdout: JSON.stringify([row]) }),
+    focused: () => ({ cwd: folder }),
+    home: () => "/home",
+    localStorage: { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) },
+    panes: () => [],
+    spaces: () => [{ id: "example", active: true, tabs: [] }],
+    terminals: () => [],
+    window: () => ({ platform: "macos", visible: true }),
+  };
+  let redraws = 0;
+  const cx = { notify() { redraws += 1; }, spawn(callback) { scan = callback(cx); } };
+  const open = async () => {
+    const list = createList(host, () => "");
+    list.render(cx, {});
+    await scan;
+    return list;
+  };
+  const keys = (list) => nodes(list.render(cx, {})).map((node) => node.key).filter(Boolean);
+  const clickTitle = (list) => {
+    const before = redraws;
+    nodes(list.render(cx, {})).find((node) => node.key === "saved-session-title").click(null, cx);
+    assert.equal(redraws, before + 1);
+  };
+
+  const list = await open();
+  assert.ok(keys(list).includes("session-open-claude:task"));
+  clickTitle(list);
+  assert.deepEqual(keys(list), ["saved-session-panel", "saved-session-title"]);
+
+  const restarted = await open();
+  assert.deepEqual(keys(restarted), ["saved-session-panel", "saved-session-title"]);
+  clickTitle(restarted);
+  assert.ok(keys(restarted).includes("session-open-claude:task"));
+  assert.ok(keys(await open()).includes("session-open-claude:task"));
+});
+
 test("refresh errors keep the last snapshot for the same project", async () => {
   let folder = "/projects/example";
   let time = 20000;

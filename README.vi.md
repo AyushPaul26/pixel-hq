@@ -135,7 +135,7 @@ Herdr không biết context của agent đầy bao nhiêu, nên mỗi agent có 
 
 Khi có Python 3, mục **All sessions** ở thanh bên hiển thị các phiên Claude Code, Codex, Gemini CLI, Pi (kể cả Oh My Pi) và OpenCode đã lưu của dự án cục bộ đang mở và các Git worktree của dự án. Dùng các nút lọc theo công cụ hoặc ô **Find a session** để tìm phiên cần mở.
 
-Các phiên con đã liên kết trong Claude Desktop nằm ngay dưới phiên cha. Dùng mũi tên bên cạnh phiên cha để mở hoặc thu gọn danh sách. Bấm vào một phiên để chuyển đến tab Herdr đang mở hoặc tiếp tục hội thoại trong thư mục làm việc ban đầu.
+Các phiên con đã liên kết trong Claude Desktop nằm ngay dưới phiên cha. Dùng mũi tên bên cạnh phiên cha để mở hoặc thu gọn danh sách. Bấm vào tiêu đề **All sessions** để thu gọn cả mục và nhường chỗ cho văn phòng; lựa chọn này được ghi nhớ. Bấm vào một phiên để chuyển đến tab Herdr đang mở hoặc tiếp tục hội thoại trong thư mục làm việc ban đầu.
 
 ## Làm việc nhóm không giẫm chân nhau
 

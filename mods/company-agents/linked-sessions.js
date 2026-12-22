@@ -6,6 +6,7 @@ const TITLE = "All sessions";
 const PROVIDERS = { all: "All", claude: "Claude", codex: "Codex", gemini: "Gemini", pi: "Pi", opencode: "OpenCode" };
 const ROW = 26;
 const MAX_ROWS = 6;
+const COLLAPSED_KEY = "pixel-hq.sessions.collapsed";
 const GEMINI_HOOK = "pixel-hq-session-start";
 const scannerPath = () => appHome() + "/mods/company-agents/session-history.py";
 
@@ -131,6 +132,9 @@ export class SessionHistory {
     this.provider = "all";
     this.result = null;
     this.folded = new Set();
+    // The whole panel folds to its title, which leaves the height to the office below.
+    this.collapsed = false;
+    try { this.collapsed = localStorage.getItem(COLLAPSED_KEY) === "1"; } catch { /* storage blocked: starts open */ }
     this.opening = new Map();
     this.pending = false;
     this.requestKey = null;
@@ -282,11 +286,26 @@ export class SessionHistory {
       }).child(label);
   }
 
+  toggle(cx) {
+    this.collapsed = !this.collapsed;
+    try { localStorage.setItem(COLLAPSED_KEY, this.collapsed ? "1" : "0"); } catch { /* storage blocked: kept in memory */ }
+    cx.notify();
+  }
+
   render(cx, t) {
     const request = sessionContext();
     if (!request) return null;
     this.refresh(cx, false, request);
     if (this.result?.scope !== request.scope || !this.result.rows.length) return null;
+
+    const panel = v_flex().id("saved-session-panel").mx(10).mt(6).border_1().border_color(t.border).flex_none()
+      .child(h_flex().id("saved-session-title").h(24).px(6).items_center().justify_between().font_family("JetBrains Mono")
+        .font_bold().text_size(10).text_color(t.accent).cursor_pointer().hover((s) => s.bg(t.hover))
+        .tooltip(this.collapsed ? "Show saved sessions" : "Hide saved sessions")
+        .on_click((_event, cx) => this.toggle(cx))
+        .child(TITLE)
+        .child(div().text_size(13).text_color(t.muted).child(this.collapsed ? "▸" : "▾")));
+    if (this.collapsed) return panel;
 
     const data = this.result.rows;
     const query = this.search.value().toLowerCase().trim();
@@ -295,9 +314,7 @@ export class SessionHistory {
     const rows = visible.flatMap((row) => this.rows(row, 0, t, Boolean(query)));
     const empty = query ? "No matching sessions" : "No " + PROVIDERS[this.provider] + " sessions in this project";
 
-    return v_flex().id("saved-session-panel").mx(10).mt(6).border_1().border_color(t.border).flex_none()
-      .child(div().h(24).px(6).flex().items_center().font_family("JetBrains Mono")
-        .font_bold().text_size(10).text_color(t.accent).child(TITLE))
+    return panel
       .child(h_flex().flex_wrap().py(2).px(4).gap(3).flex_none().items_center().children(
         Object.entries(PROVIDERS).map(([id, label]) => this.providerButton(id, label, t))))
       .child(h_flex().h(27).px(6).items_center().flex_none()

@@ -149,7 +149,7 @@ Herdr does not know how full an agent's context is, so each agent has its own wa
 
 With Python 3 installed, **All sessions** in the sidebar shows saved Claude Code, Codex, Gemini CLI, Pi (including Oh My Pi), and OpenCode conversations for the current local project and its Git worktrees. Use the provider buttons or **Find a session** to narrow the list.
 
-Linked Claude Desktop sessions appear under their parent. Use the arrow beside the parent to show or hide them. Click a session to focus its open Herdr tab or resume the saved conversation in its original working directory.
+Linked Claude Desktop sessions appear under their parent. Use the arrow beside the parent to show or hide them. Click the **All sessions** title to fold the whole panel and give its height to the office; the choice is remembered. Click a session to focus its open Herdr tab or resume the saved conversation in its original working directory.
 
 Pixel HQ adds a named `SessionStart` hook to an existing Gemini CLI JSON settings file, preserving other settings and hooks. It records the session ID for the Herdr terminal so idle Gemini tabs can be focused by name. Restart Gemini once to load the hook. If Pixel HQ cannot identify an open Gemini session in the same folder, it avoids resuming a duplicate. Gemini conversations saved under macOS Seatbelt are listed and resumed with Seatbelt.
 
