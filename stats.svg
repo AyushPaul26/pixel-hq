@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" shape-rendering="crispEdges">
-<title>Pixel HQ repo traffic: 8388 page views and 7998 clones since launch</title>
+<title>Pixel HQ repo traffic: 8544 page views and 8084 clones since launch</title>
 <rect width="900" height="300" fill="#11111b"/>
 <rect x="1" y="1" width="898" height="298" fill="none" stroke="#45475a" stroke-width="2"/>
 <text x="24" y="36" font-size="14" font-weight="700" fill="#89b4fa" letter-spacing="1">REPO TRAFFIC · PIXEL HQ</text>
@@ -7,19 +7,19 @@
 <rect x="24" y="52" width="204" height="60" fill="#181825" stroke="#45475a" stroke-width="2"><title>times the repo was cloned</title></rect>
 <rect x="24" y="52" width="4" height="60" fill="#a6e3a1"/>
 <text x="42" y="74" font-size="10" fill="#7f849c" letter-spacing="1" font-weight="700">CLONES</text>
-<text x="42" y="100" font-size="26" font-weight="700" fill="#a6e3a1">7,998</text>
+<text x="42" y="100" font-size="26" font-weight="700" fill="#a6e3a1">8,084</text>
 <rect x="240" y="52" width="204" height="60" fill="#181825" stroke="#45475a" stroke-width="2"><title>visits to this page</title></rect>
 <rect x="240" y="52" width="4" height="60" fill="#89b4fa"/>
 <text x="258" y="74" font-size="10" fill="#7f849c" letter-spacing="1" font-weight="700">VIEWS</text>
-<text x="258" y="100" font-size="26" font-weight="700" fill="#89b4fa">8,388</text>
+<text x="258" y="100" font-size="26" font-weight="700" fill="#89b4fa">8,544</text>
 <rect x="456" y="52" width="204" height="60" fill="#181825" stroke="#45475a" stroke-width="2"><title>people who starred it</title></rect>
 <rect x="456" y="52" width="4" height="60" fill="#f9e2af"/>
 <text x="474" y="74" font-size="10" fill="#7f849c" letter-spacing="1" font-weight="700">STARS</text>
-<text x="474" y="100" font-size="26" font-weight="700" fill="#f9e2af">113</text>
+<text x="474" y="100" font-size="26" font-weight="700" fill="#f9e2af">115</text>
 <rect x="672" y="52" width="204" height="60" fill="#181825" stroke="#45475a" stroke-width="2"><title>copies made to remix it</title></rect>
 <rect x="672" y="52" width="4" height="60" fill="#cba6f7"/>
 <text x="690" y="74" font-size="10" fill="#7f849c" letter-spacing="1" font-weight="700">FORKS</text>
-<text x="690" y="100" font-size="26" font-weight="700" fill="#cba6f7">31</text>
+<text x="690" y="100" font-size="26" font-weight="700" fill="#cba6f7">32</text>
 <rect x="24" y="124" width="300" height="152" fill="#181825" stroke="#45475a" stroke-width="2"/>
 <text x="36" y="144" font-size="10" fill="#cdd6f4" letter-spacing="1" font-weight="700">GROWTH · VIEWS AND CLONES</text>
 <line x1="58" x2="310" y1="250.0" y2="250.0" stroke="#45475a" stroke-width="1" opacity="0.5"/>
@@ -28,103 +28,105 @@
 <text x="52" y="207.0" font-size="9" fill="#7f849c" text-anchor="end">5000</text>
 <line x1="58" x2="310" y1="158.0" y2="158.0" stroke="#45475a" stroke-width="1" opacity="0.5"/>
 <text x="52" y="161.0" font-size="9" fill="#7f849c" text-anchor="end">10000</text>
-<text x="71.8" y="264" font-size="9" fill="#7f849c" text-anchor="middle">11/11</text>
-<text x="129.3" y="264" font-size="9" fill="#7f849c" text-anchor="middle">21/11</text>
-<text x="186.9" y="264" font-size="9" fill="#7f849c" text-anchor="middle">1/12</text>
-<text x="244.4" y="264" font-size="9" fill="#7f849c" text-anchor="middle">11/12</text>
-<text x="302.0" y="264" font-size="9" fill="#7f849c" text-anchor="middle">21/12</text>
+<text x="77.2" y="264" font-size="9" fill="#7f849c" text-anchor="middle">12/11</text>
+<text x="133.4" y="264" font-size="9" fill="#7f849c" text-anchor="middle">22/11</text>
+<text x="189.6" y="264" font-size="9" fill="#7f849c" text-anchor="middle">2/12</text>
+<text x="245.8" y="264" font-size="9" fill="#7f849c" text-anchor="middle">12/12</text>
+<text x="302.0" y="264" font-size="9" fill="#7f849c" text-anchor="middle">22/12</text>
 <g shape-rendering="geometricPrecision">
-<polygon points="66.0,250 66.0,250.0 71.8,247.8 77.5,244.9 83.3,241.7 89.0,239.6 94.8,238.5 100.5,236.0 106.3,233.7 112.0,231.7 117.8,229.9 123.6,227.8 129.3,226.1 135.1,224.8 140.8,222.6 146.6,220.0 152.3,218.2 158.1,215.8 163.9,213.3 169.6,212.3 175.4,211.0 181.1,207.6 186.9,205.2 192.6,202.7 198.4,199.9 204.1,197.7 209.9,196.5 215.7,195.1 221.4,192.8 227.2,191.0 232.9,187.8 238.7,185.5 244.4,183.9 250.2,182.8 256.0,182.0 261.7,180.4 267.5,179.0 273.2,177.2 279.0,175.3 284.7,174.2 290.5,173.4 296.2,172.8 296.2,250" fill="#89b4fa" opacity="0.15"/>
-<polyline points="66.0,250.0 71.8,247.8 77.5,244.9 83.3,241.7 89.0,239.6 94.8,238.5 100.5,236.0 106.3,233.7 112.0,231.7 117.8,229.9 123.6,227.8 129.3,226.1 135.1,224.8 140.8,222.6 146.6,220.0 152.3,218.2 158.1,215.8 163.9,213.3 169.6,212.3 175.4,211.0 181.1,207.6 186.9,205.2 192.6,202.7 198.4,199.9 204.1,197.7 209.9,196.5 215.7,195.1 221.4,192.8 227.2,191.0 232.9,187.8 238.7,185.5 244.4,183.9 250.2,182.8 256.0,182.0 261.7,180.4 267.5,179.0 273.2,177.2 279.0,175.3 284.7,174.2 290.5,173.4 296.2,172.8" fill="none" stroke="#89b4fa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="66.0,250 66.0,250.0 71.6,247.8 77.2,244.9 82.9,241.7 88.5,239.6 94.1,238.5 99.7,236.0 105.3,233.7 111.0,231.7 116.6,229.9 122.2,227.8 127.8,226.1 133.4,224.8 139.0,222.6 144.7,220.0 150.3,218.2 155.9,215.8 161.5,213.3 167.1,212.3 172.8,211.0 178.4,207.6 184.0,205.2 189.6,202.7 195.2,199.9 200.9,197.7 206.5,196.5 212.1,195.1 217.7,192.8 223.3,191.0 229.0,187.8 234.6,185.5 240.2,183.9 245.8,182.8 251.4,182.0 257.0,180.4 262.7,179.0 268.3,177.2 273.9,175.3 279.5,174.2 285.1,173.4 290.8,172.8 296.4,171.4 296.4,250" fill="#89b4fa" opacity="0.15"/>
+<polyline points="66.0,250.0 71.6,247.8 77.2,244.9 82.9,241.7 88.5,239.6 94.1,238.5 99.7,236.0 105.3,233.7 111.0,231.7 116.6,229.9 122.2,227.8 127.8,226.1 133.4,224.8 139.0,222.6 144.7,220.0 150.3,218.2 155.9,215.8 161.5,213.3 167.1,212.3 172.8,211.0 178.4,207.6 184.0,205.2 189.6,202.7 195.2,199.9 200.9,197.7 206.5,196.5 212.1,195.1 217.7,192.8 223.3,191.0 229.0,187.8 234.6,185.5 240.2,183.9 245.8,182.8 251.4,182.0 257.0,180.4 262.7,179.0 268.3,177.2 273.9,175.3 279.5,174.2 285.1,173.4 290.8,172.8 296.4,171.4" fill="none" stroke="#89b4fa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="66.0" cy="250.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-10: 0</title></circle>
-<circle cx="71.8" cy="247.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-11: 242</title></circle>
-<circle cx="77.5" cy="244.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-12: 550</title></circle>
-<circle cx="83.3" cy="241.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-13: 903</title></circle>
-<circle cx="89.0" cy="239.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-14: 1130</title></circle>
-<circle cx="94.8" cy="238.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-15: 1255</title></circle>
-<circle cx="100.5" cy="236.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-16: 1519</title></circle>
-<circle cx="106.3" cy="233.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-17: 1775</title></circle>
-<circle cx="112.0" cy="231.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-18: 1984</title></circle>
-<circle cx="117.8" cy="229.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-19: 2190</title></circle>
-<circle cx="123.6" cy="227.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-20: 2410</title></circle>
-<circle cx="129.3" cy="226.1" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-21: 2603</title></circle>
-<circle cx="135.1" cy="224.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-22: 2738</title></circle>
-<circle cx="140.8" cy="222.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-23: 2979</title></circle>
-<circle cx="146.6" cy="220.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-24: 3260</title></circle>
-<circle cx="152.3" cy="218.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-25: 3458</title></circle>
-<circle cx="158.1" cy="215.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-26: 3716</title></circle>
-<circle cx="163.9" cy="213.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-27: 3989</title></circle>
-<circle cx="169.6" cy="212.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-28: 4101</title></circle>
-<circle cx="175.4" cy="211.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-29: 4241</title></circle>
-<circle cx="181.1" cy="207.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-30: 4605</title></circle>
-<circle cx="186.9" cy="205.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-01: 4868</title></circle>
-<circle cx="192.6" cy="202.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-02: 5136</title></circle>
-<circle cx="198.4" cy="199.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-03: 5451</title></circle>
-<circle cx="204.1" cy="197.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-04: 5687</title></circle>
-<circle cx="209.9" cy="196.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-05: 5820</title></circle>
-<circle cx="215.7" cy="195.1" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-06: 5964</title></circle>
-<circle cx="221.4" cy="192.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-07: 6216</title></circle>
-<circle cx="227.2" cy="191.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-08: 6414</title></circle>
-<circle cx="232.9" cy="187.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-09: 6756</title></circle>
-<circle cx="238.7" cy="185.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-10: 7010</title></circle>
-<circle cx="244.4" cy="183.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-11: 7180</title></circle>
-<circle cx="250.2" cy="182.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-12: 7304</title></circle>
-<circle cx="256.0" cy="182.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-13: 7388</title></circle>
-<circle cx="261.7" cy="180.4" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-14: 7564</title></circle>
-<circle cx="267.5" cy="179.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-15: 7722</title></circle>
-<circle cx="273.2" cy="177.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-16: 7910</title></circle>
-<circle cx="279.0" cy="175.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-17: 8116</title></circle>
-<circle cx="284.7" cy="174.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-18: 8242</title></circle>
-<circle cx="290.5" cy="173.4" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-19: 8325</title></circle>
-<circle cx="296.2" cy="172.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-20: 8388</title></circle>
-<polygon points="66.0,250 66.0,250.0 71.8,248.6 77.5,246.2 83.3,244.0 89.0,243.2 94.8,242.0 100.5,239.4 106.3,237.0 112.0,233.7 117.8,231.6 123.6,229.7 129.3,228.2 135.1,227.2 140.8,225.4 146.6,223.7 152.3,222.1 158.1,220.0 163.9,216.8 169.6,215.7 175.4,213.7 181.1,212.1 186.9,210.4 192.6,208.4 198.4,205.9 204.1,204.1 209.9,203.1 215.7,202.3 221.4,200.5 227.2,198.3 232.9,194.9 238.7,191.3 244.4,189.1 250.2,188.2 256.0,186.7 261.7,185.7 267.5,184.3 273.2,182.6 279.0,181.3 284.7,180.0 290.5,176.8 296.2,176.4 296.2,250" fill="#a6e3a1" opacity="0.15"/>
-<polyline points="66.0,250.0 71.8,248.6 77.5,246.2 83.3,244.0 89.0,243.2 94.8,242.0 100.5,239.4 106.3,237.0 112.0,233.7 117.8,231.6 123.6,229.7 129.3,228.2 135.1,227.2 140.8,225.4 146.6,223.7 152.3,222.1 158.1,220.0 163.9,216.8 169.6,215.7 175.4,213.7 181.1,212.1 186.9,210.4 192.6,208.4 198.4,205.9 204.1,204.1 209.9,203.1 215.7,202.3 221.4,200.5 227.2,198.3 232.9,194.9 238.7,191.3 244.4,189.1 250.2,188.2 256.0,186.7 261.7,185.7 267.5,184.3 273.2,182.6 279.0,181.3 284.7,180.0 290.5,176.8 296.2,176.4" fill="none" stroke="#a6e3a1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.6" cy="247.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-11: 242</title></circle>
+<circle cx="77.2" cy="244.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-12: 550</title></circle>
+<circle cx="82.9" cy="241.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-13: 903</title></circle>
+<circle cx="88.5" cy="239.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-14: 1130</title></circle>
+<circle cx="94.1" cy="238.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-15: 1255</title></circle>
+<circle cx="99.7" cy="236.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-16: 1519</title></circle>
+<circle cx="105.3" cy="233.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-17: 1775</title></circle>
+<circle cx="111.0" cy="231.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-18: 1984</title></circle>
+<circle cx="116.6" cy="229.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-19: 2190</title></circle>
+<circle cx="122.2" cy="227.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-20: 2410</title></circle>
+<circle cx="127.8" cy="226.1" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-21: 2603</title></circle>
+<circle cx="133.4" cy="224.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-22: 2738</title></circle>
+<circle cx="139.0" cy="222.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-23: 2979</title></circle>
+<circle cx="144.7" cy="220.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-24: 3260</title></circle>
+<circle cx="150.3" cy="218.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-25: 3458</title></circle>
+<circle cx="155.9" cy="215.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-26: 3716</title></circle>
+<circle cx="161.5" cy="213.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-27: 3989</title></circle>
+<circle cx="167.1" cy="212.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-28: 4101</title></circle>
+<circle cx="172.8" cy="211.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-29: 4241</title></circle>
+<circle cx="178.4" cy="207.6" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-11-30: 4605</title></circle>
+<circle cx="184.0" cy="205.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-01: 4868</title></circle>
+<circle cx="189.6" cy="202.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-02: 5136</title></circle>
+<circle cx="195.2" cy="199.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-03: 5451</title></circle>
+<circle cx="200.9" cy="197.7" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-04: 5687</title></circle>
+<circle cx="206.5" cy="196.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-05: 5820</title></circle>
+<circle cx="212.1" cy="195.1" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-06: 5964</title></circle>
+<circle cx="217.7" cy="192.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-07: 6216</title></circle>
+<circle cx="223.3" cy="191.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-08: 6414</title></circle>
+<circle cx="229.0" cy="187.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-09: 6756</title></circle>
+<circle cx="234.6" cy="185.5" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-10: 7010</title></circle>
+<circle cx="240.2" cy="183.9" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-11: 7180</title></circle>
+<circle cx="245.8" cy="182.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-12: 7304</title></circle>
+<circle cx="251.4" cy="182.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-13: 7388</title></circle>
+<circle cx="257.0" cy="180.4" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-14: 7564</title></circle>
+<circle cx="262.7" cy="179.0" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-15: 7722</title></circle>
+<circle cx="268.3" cy="177.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-16: 7910</title></circle>
+<circle cx="273.9" cy="175.3" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-17: 8116</title></circle>
+<circle cx="279.5" cy="174.2" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-18: 8242</title></circle>
+<circle cx="285.1" cy="173.4" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-19: 8325</title></circle>
+<circle cx="290.8" cy="172.8" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-20: 8388</title></circle>
+<circle cx="296.4" cy="171.4" r="3" fill="#11111b" stroke="#89b4fa" stroke-width="2"><title>2026-12-21: 8544</title></circle>
+<polygon points="66.0,250 66.0,250.0 71.6,248.6 77.2,246.2 82.9,244.0 88.5,243.2 94.1,242.0 99.7,239.4 105.3,237.0 111.0,233.7 116.6,231.6 122.2,229.7 127.8,228.2 133.4,227.2 139.0,225.4 144.7,223.7 150.3,222.1 155.9,220.0 161.5,216.8 167.1,215.7 172.8,213.7 178.4,212.1 184.0,210.4 189.6,208.4 195.2,205.9 200.9,204.1 206.5,203.1 212.1,202.3 217.7,200.5 223.3,198.3 229.0,194.9 234.6,191.3 240.2,189.1 245.8,188.2 251.4,186.7 257.0,185.7 262.7,184.3 268.3,182.6 273.9,181.3 279.5,180.0 285.1,176.8 290.8,176.4 296.4,175.6 296.4,250" fill="#a6e3a1" opacity="0.15"/>
+<polyline points="66.0,250.0 71.6,248.6 77.2,246.2 82.9,244.0 88.5,243.2 94.1,242.0 99.7,239.4 105.3,237.0 111.0,233.7 116.6,231.6 122.2,229.7 127.8,228.2 133.4,227.2 139.0,225.4 144.7,223.7 150.3,222.1 155.9,220.0 161.5,216.8 167.1,215.7 172.8,213.7 178.4,212.1 184.0,210.4 189.6,208.4 195.2,205.9 200.9,204.1 206.5,203.1 212.1,202.3 217.7,200.5 223.3,198.3 229.0,194.9 234.6,191.3 240.2,189.1 245.8,188.2 251.4,186.7 257.0,185.7 262.7,184.3 268.3,182.6 273.9,181.3 279.5,180.0 285.1,176.8 290.8,176.4 296.4,175.6" fill="none" stroke="#a6e3a1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="66.0" cy="250.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-10: 0</title></circle>
-<circle cx="71.8" cy="248.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-11: 157</title></circle>
-<circle cx="77.5" cy="246.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-12: 418</title></circle>
-<circle cx="83.3" cy="244.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-13: 651</title></circle>
-<circle cx="89.0" cy="243.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-14: 744</title></circle>
-<circle cx="94.8" cy="242.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-15: 866</title></circle>
-<circle cx="100.5" cy="239.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-16: 1147</title></circle>
-<circle cx="106.3" cy="237.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-17: 1416</title></circle>
-<circle cx="112.0" cy="233.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-18: 1775</title></circle>
-<circle cx="117.8" cy="231.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-19: 1999</title></circle>
-<circle cx="123.6" cy="229.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-20: 2203</title></circle>
-<circle cx="129.3" cy="228.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-21: 2371</title></circle>
-<circle cx="135.1" cy="227.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-22: 2475</title></circle>
-<circle cx="140.8" cy="225.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-23: 2672</title></circle>
-<circle cx="146.6" cy="223.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-24: 2856</title></circle>
-<circle cx="152.3" cy="222.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-25: 3035</title></circle>
-<circle cx="158.1" cy="220.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-26: 3266</title></circle>
-<circle cx="163.9" cy="216.8" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-27: 3613</title></circle>
-<circle cx="169.6" cy="215.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-28: 3732</title></circle>
-<circle cx="175.4" cy="213.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-29: 3949</title></circle>
-<circle cx="181.1" cy="212.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-30: 4115</title></circle>
-<circle cx="186.9" cy="210.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-01: 4304</title></circle>
-<circle cx="192.6" cy="208.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-02: 4523</title></circle>
-<circle cx="198.4" cy="205.9" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-03: 4798</title></circle>
-<circle cx="204.1" cy="204.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-04: 4988</title></circle>
-<circle cx="209.9" cy="203.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-05: 5100</title></circle>
-<circle cx="215.7" cy="202.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-06: 5187</title></circle>
-<circle cx="221.4" cy="200.5" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-07: 5379</title></circle>
-<circle cx="227.2" cy="198.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-08: 5618</title></circle>
-<circle cx="232.9" cy="194.9" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-09: 5987</title></circle>
-<circle cx="238.7" cy="191.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-10: 6381</title></circle>
-<circle cx="244.4" cy="189.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-11: 6619</title></circle>
-<circle cx="250.2" cy="188.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-12: 6716</title></circle>
-<circle cx="256.0" cy="186.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-13: 6882</title></circle>
-<circle cx="261.7" cy="185.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-14: 6991</title></circle>
-<circle cx="267.5" cy="184.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-15: 7140</title></circle>
-<circle cx="273.2" cy="182.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-16: 7323</title></circle>
-<circle cx="279.0" cy="181.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-17: 7471</title></circle>
-<circle cx="284.7" cy="180.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-18: 7606</title></circle>
-<circle cx="290.5" cy="176.8" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-19: 7954</title></circle>
-<circle cx="296.2" cy="176.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-20: 7998</title></circle>
+<circle cx="71.6" cy="248.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-11: 157</title></circle>
+<circle cx="77.2" cy="246.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-12: 418</title></circle>
+<circle cx="82.9" cy="244.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-13: 651</title></circle>
+<circle cx="88.5" cy="243.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-14: 744</title></circle>
+<circle cx="94.1" cy="242.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-15: 866</title></circle>
+<circle cx="99.7" cy="239.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-16: 1147</title></circle>
+<circle cx="105.3" cy="237.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-17: 1416</title></circle>
+<circle cx="111.0" cy="233.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-18: 1775</title></circle>
+<circle cx="116.6" cy="231.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-19: 1999</title></circle>
+<circle cx="122.2" cy="229.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-20: 2203</title></circle>
+<circle cx="127.8" cy="228.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-21: 2371</title></circle>
+<circle cx="133.4" cy="227.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-22: 2475</title></circle>
+<circle cx="139.0" cy="225.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-23: 2672</title></circle>
+<circle cx="144.7" cy="223.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-24: 2856</title></circle>
+<circle cx="150.3" cy="222.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-25: 3035</title></circle>
+<circle cx="155.9" cy="220.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-26: 3266</title></circle>
+<circle cx="161.5" cy="216.8" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-27: 3613</title></circle>
+<circle cx="167.1" cy="215.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-28: 3732</title></circle>
+<circle cx="172.8" cy="213.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-29: 3949</title></circle>
+<circle cx="178.4" cy="212.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-11-30: 4115</title></circle>
+<circle cx="184.0" cy="210.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-01: 4304</title></circle>
+<circle cx="189.6" cy="208.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-02: 4523</title></circle>
+<circle cx="195.2" cy="205.9" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-03: 4798</title></circle>
+<circle cx="200.9" cy="204.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-04: 4988</title></circle>
+<circle cx="206.5" cy="203.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-05: 5100</title></circle>
+<circle cx="212.1" cy="202.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-06: 5187</title></circle>
+<circle cx="217.7" cy="200.5" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-07: 5379</title></circle>
+<circle cx="223.3" cy="198.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-08: 5618</title></circle>
+<circle cx="229.0" cy="194.9" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-09: 5987</title></circle>
+<circle cx="234.6" cy="191.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-10: 6381</title></circle>
+<circle cx="240.2" cy="189.1" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-11: 6619</title></circle>
+<circle cx="245.8" cy="188.2" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-12: 6716</title></circle>
+<circle cx="251.4" cy="186.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-13: 6882</title></circle>
+<circle cx="257.0" cy="185.7" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-14: 6991</title></circle>
+<circle cx="262.7" cy="184.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-15: 7140</title></circle>
+<circle cx="268.3" cy="182.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-16: 7323</title></circle>
+<circle cx="273.9" cy="181.3" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-17: 7471</title></circle>
+<circle cx="279.5" cy="180.0" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-18: 7606</title></circle>
+<circle cx="285.1" cy="176.8" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-19: 7954</title></circle>
+<circle cx="290.8" cy="176.4" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-20: 7998</title></circle>
+<circle cx="296.4" cy="175.6" r="3" fill="#11111b" stroke="#a6e3a1" stroke-width="2"><title>2026-12-21: 8084</title></circle>
 </g>
-<text x="304.2" y="175.8" font-size="10" font-weight="700" fill="#89b4fa">8,388 views</text>
-<text x="304.2" y="187.8" font-size="10" font-weight="700" fill="#a6e3a1">7,998 clones</text>
+<text x="304.4" y="174.4" font-size="10" font-weight="700" fill="#89b4fa">8,544 views</text>
+<text x="304.4" y="186.4" font-size="10" font-weight="700" fill="#a6e3a1">8,084 clones</text>
 <rect x="336" y="124" width="300" height="152" fill="#181825" stroke="#45475a" stroke-width="2"/>
-<text x="348" y="144" font-size="10" fill="#cdd6f4" letter-spacing="1" font-weight="700">STARS · 113 PEOPLE</text>
+<text x="348" y="144" font-size="10" fill="#cdd6f4" letter-spacing="1" font-weight="700">STARS · 115 PEOPLE</text>
 <line x1="370" x2="622" y1="250.0" y2="250.0" stroke="#45475a" stroke-width="1" opacity="0.5"/>
 <text x="364" y="253.0" font-size="9" fill="#7f849c" text-anchor="end">0</text>
 <line x1="370" x2="622" y1="219.3" y2="219.3" stroke="#45475a" stroke-width="1" opacity="0.5"/>
@@ -133,62 +135,63 @@
 <text x="364" y="191.7" font-size="9" fill="#7f849c" text-anchor="end">100</text>
 <line x1="370" x2="622" y1="158.0" y2="158.0" stroke="#45475a" stroke-width="1" opacity="0.5"/>
 <text x="364" y="161.0" font-size="9" fill="#7f849c" text-anchor="end">150</text>
-<text x="383.8" y="264" font-size="9" fill="#7f849c" text-anchor="middle">11/11</text>
-<text x="441.3" y="264" font-size="9" fill="#7f849c" text-anchor="middle">21/11</text>
-<text x="498.9" y="264" font-size="9" fill="#7f849c" text-anchor="middle">1/12</text>
-<text x="556.4" y="264" font-size="9" fill="#7f849c" text-anchor="middle">11/12</text>
-<text x="614.0" y="264" font-size="9" fill="#7f849c" text-anchor="middle">21/12</text>
+<text x="389.2" y="264" font-size="9" fill="#7f849c" text-anchor="middle">12/11</text>
+<text x="445.4" y="264" font-size="9" fill="#7f849c" text-anchor="middle">22/11</text>
+<text x="501.6" y="264" font-size="9" fill="#7f849c" text-anchor="middle">2/12</text>
+<text x="557.8" y="264" font-size="9" fill="#7f849c" text-anchor="middle">12/12</text>
+<text x="614.0" y="264" font-size="9" fill="#7f849c" text-anchor="middle">22/12</text>
 <g shape-rendering="geometricPrecision">
-<polygon points="378.0,250 378.0,250.0 383.8,245.1 389.5,240.8 395.3,237.7 401.0,235.9 406.8,235.3 412.5,232.2 418.3,231.0 424.0,229.8 429.8,226.1 435.6,223.0 441.3,219.9 447.1,218.7 452.8,217.5 458.6,214.4 464.3,212.0 470.1,210.1 475.9,208.3 481.6,207.1 487.4,206.5 493.1,204.0 498.9,200.9 504.6,199.7 510.4,198.5 516.1,196.6 521.9,196.6 527.7,196.6 533.4,194.8 539.2,193.0 544.9,190.5 550.7,186.2 556.4,185.6 562.2,185.6 568.0,185.0 573.7,184.4 579.5,182.5 585.2,181.9 591.0,181.3 596.7,181.3 602.5,181.3 608.2,181.3 614.0,180.7 614.0,250" fill="#f9e2af" opacity="0.15"/>
-<polyline points="378.0,250.0 383.8,245.1 389.5,240.8 395.3,237.7 401.0,235.9 406.8,235.3 412.5,232.2 418.3,231.0 424.0,229.8 429.8,226.1 435.6,223.0 441.3,219.9 447.1,218.7 452.8,217.5 458.6,214.4 464.3,212.0 470.1,210.1 475.9,208.3 481.6,207.1 487.4,206.5 493.1,204.0 498.9,200.9 504.6,199.7 510.4,198.5 516.1,196.6 521.9,196.6 527.7,196.6 533.4,194.8 539.2,193.0 544.9,190.5 550.7,186.2 556.4,185.6 562.2,185.6 568.0,185.0 573.7,184.4 579.5,182.5 585.2,181.9 591.0,181.3 596.7,181.3 602.5,181.3 608.2,181.3 614.0,180.7" fill="none" stroke="#f9e2af" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="378.0,250 378.0,250.0 383.6,245.1 389.2,240.8 394.9,237.7 400.5,235.9 406.1,235.3 411.7,232.2 417.3,231.0 423.0,229.8 428.6,226.1 434.2,223.0 439.8,219.9 445.4,218.7 451.0,217.5 456.7,214.4 462.3,212.0 467.9,210.1 473.5,208.3 479.1,207.1 484.8,206.5 490.4,204.0 496.0,200.9 501.6,199.7 507.2,198.5 512.9,196.6 518.5,196.6 524.1,196.6 529.7,194.8 535.3,193.0 541.0,190.5 546.6,186.2 552.2,185.6 557.8,185.6 563.4,185.0 569.0,184.4 574.7,182.5 580.3,181.9 585.9,181.3 591.5,181.3 597.1,181.3 602.8,181.3 608.4,179.5 614.0,179.5 614.0,250" fill="#f9e2af" opacity="0.15"/>
+<polyline points="378.0,250.0 383.6,245.1 389.2,240.8 394.9,237.7 400.5,235.9 406.1,235.3 411.7,232.2 417.3,231.0 423.0,229.8 428.6,226.1 434.2,223.0 439.8,219.9 445.4,218.7 451.0,217.5 456.7,214.4 462.3,212.0 467.9,210.1 473.5,208.3 479.1,207.1 484.8,206.5 490.4,204.0 496.0,200.9 501.6,199.7 507.2,198.5 512.9,196.6 518.5,196.6 524.1,196.6 529.7,194.8 535.3,193.0 541.0,190.5 546.6,186.2 552.2,185.6 557.8,185.6 563.4,185.0 569.0,184.4 574.7,182.5 580.3,181.9 585.9,181.3 591.5,181.3 597.1,181.3 602.8,181.3 608.4,179.5 614.0,179.5" fill="none" stroke="#f9e2af" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="378.0" cy="250.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-10: 0</title></circle>
-<circle cx="383.8" cy="245.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-11: 8</title></circle>
-<circle cx="389.5" cy="240.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-12: 15</title></circle>
-<circle cx="395.3" cy="237.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-13: 20</title></circle>
-<circle cx="401.0" cy="235.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-14: 23</title></circle>
-<circle cx="406.8" cy="235.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-15: 24</title></circle>
-<circle cx="412.5" cy="232.2" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-16: 29</title></circle>
-<circle cx="418.3" cy="231.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-17: 31</title></circle>
-<circle cx="424.0" cy="229.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-18: 33</title></circle>
-<circle cx="429.8" cy="226.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-19: 39</title></circle>
-<circle cx="435.6" cy="223.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-20: 44</title></circle>
-<circle cx="441.3" cy="219.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-21: 49</title></circle>
-<circle cx="447.1" cy="218.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-22: 51</title></circle>
-<circle cx="452.8" cy="217.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-23: 53</title></circle>
-<circle cx="458.6" cy="214.4" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-24: 58</title></circle>
-<circle cx="464.3" cy="212.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-25: 62</title></circle>
-<circle cx="470.1" cy="210.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-26: 65</title></circle>
-<circle cx="475.9" cy="208.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-27: 68</title></circle>
-<circle cx="481.6" cy="207.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-28: 70</title></circle>
-<circle cx="487.4" cy="206.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-29: 71</title></circle>
-<circle cx="493.1" cy="204.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-30: 75</title></circle>
-<circle cx="498.9" cy="200.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-01: 80</title></circle>
-<circle cx="504.6" cy="199.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-02: 82</title></circle>
-<circle cx="510.4" cy="198.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-03: 84</title></circle>
-<circle cx="516.1" cy="196.6" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-04: 87</title></circle>
-<circle cx="533.4" cy="194.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-07: 90</title></circle>
-<circle cx="539.2" cy="193.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-08: 93</title></circle>
-<circle cx="544.9" cy="190.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-09: 97</title></circle>
-<circle cx="550.7" cy="186.2" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-10: 104</title></circle>
-<circle cx="556.4" cy="185.6" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-11: 105</title></circle>
-<circle cx="568.0" cy="185.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-13: 106</title></circle>
-<circle cx="573.7" cy="184.4" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-14: 107</title></circle>
-<circle cx="579.5" cy="182.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-15: 110</title></circle>
-<circle cx="585.2" cy="181.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-16: 111</title></circle>
-<circle cx="591.0" cy="181.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-17: 112</title></circle>
-<circle cx="614.0" cy="180.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-21: 113</title></circle>
+<circle cx="383.6" cy="245.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-11: 8</title></circle>
+<circle cx="389.2" cy="240.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-12: 15</title></circle>
+<circle cx="394.9" cy="237.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-13: 20</title></circle>
+<circle cx="400.5" cy="235.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-14: 23</title></circle>
+<circle cx="406.1" cy="235.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-15: 24</title></circle>
+<circle cx="411.7" cy="232.2" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-16: 29</title></circle>
+<circle cx="417.3" cy="231.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-17: 31</title></circle>
+<circle cx="423.0" cy="229.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-18: 33</title></circle>
+<circle cx="428.6" cy="226.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-19: 39</title></circle>
+<circle cx="434.2" cy="223.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-20: 44</title></circle>
+<circle cx="439.8" cy="219.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-21: 49</title></circle>
+<circle cx="445.4" cy="218.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-22: 51</title></circle>
+<circle cx="451.0" cy="217.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-23: 53</title></circle>
+<circle cx="456.7" cy="214.4" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-24: 58</title></circle>
+<circle cx="462.3" cy="212.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-25: 62</title></circle>
+<circle cx="467.9" cy="210.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-26: 65</title></circle>
+<circle cx="473.5" cy="208.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-27: 68</title></circle>
+<circle cx="479.1" cy="207.1" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-28: 70</title></circle>
+<circle cx="484.8" cy="206.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-29: 71</title></circle>
+<circle cx="490.4" cy="204.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-11-30: 75</title></circle>
+<circle cx="496.0" cy="200.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-01: 80</title></circle>
+<circle cx="501.6" cy="199.7" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-02: 82</title></circle>
+<circle cx="507.2" cy="198.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-03: 84</title></circle>
+<circle cx="512.9" cy="196.6" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-04: 87</title></circle>
+<circle cx="529.7" cy="194.8" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-07: 90</title></circle>
+<circle cx="535.3" cy="193.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-08: 93</title></circle>
+<circle cx="541.0" cy="190.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-09: 97</title></circle>
+<circle cx="546.6" cy="186.2" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-10: 104</title></circle>
+<circle cx="552.2" cy="185.6" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-11: 105</title></circle>
+<circle cx="563.4" cy="185.0" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-13: 106</title></circle>
+<circle cx="569.0" cy="184.4" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-14: 107</title></circle>
+<circle cx="574.7" cy="182.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-15: 110</title></circle>
+<circle cx="580.3" cy="181.9" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-16: 111</title></circle>
+<circle cx="585.9" cy="181.3" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-17: 112</title></circle>
+<circle cx="608.4" cy="179.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-21: 115</title></circle>
+<circle cx="614.0" cy="179.5" r="3" fill="#11111b" stroke="#f9e2af" stroke-width="2"><title>2026-12-22: 115</title></circle>
 </g>
-<text x="606.0" y="170.7" font-size="10" font-weight="700" fill="#f9e2af" text-anchor="end">113 stars</text>
+<text x="606.0" y="169.5" font-size="10" font-weight="700" fill="#f9e2af" text-anchor="end">115 stars</text>
 <rect x="648" y="124" width="228" height="152" fill="#181825" stroke="#45475a" stroke-width="2"/>
 <text x="660" y="144" font-size="10" fill="#cdd6f4" letter-spacing="1" font-weight="700">SOURCES · 14 DAYS</text>
 <text x="660" y="169" font-size="11" fill="#cdd6f4">Herdr gallery</text>
 <rect x="660" y="174" width="204" height="5" fill="#f9e2af"/>
-<text x="864" y="169" font-size="11" fill="#7f849c" text-anchor="end">997</text>
-<text x="660" y="197" font-size="11" fill="#cdd6f4">Google</text>
+<text x="864" y="169" font-size="11" fill="#7f849c" text-anchor="end">979</text>
+<text x="660" y="197" font-size="11" fill="#cdd6f4">GitHub</text>
 <rect x="660" y="202" width="23" height="5" fill="#89b4fa"/>
-<text x="864" y="197" font-size="11" fill="#7f849c" text-anchor="end">112</text>
-<text x="660" y="225" font-size="11" fill="#cdd6f4">GitHub</text>
-<rect x="660" y="230" width="21" height="5" fill="#89b4fa"/>
+<text x="864" y="197" font-size="11" fill="#7f849c" text-anchor="end">108</text>
+<text x="660" y="225" font-size="11" fill="#cdd6f4">Google</text>
+<rect x="660" y="230" width="22" height="5" fill="#89b4fa"/>
 <text x="864" y="225" font-size="11" fill="#7f849c" text-anchor="end">104</text>
 <text x="660" y="253" font-size="11" fill="#cdd6f4">teams.public.onecdn.static.microsoft</text>
 <rect x="660" y="258" width="3" height="5" fill="#89b4fa"/>
